@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend Request 💖</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background: linear-gradient(135deg,#ff758c,#ff7eb3);
+        overflow:hidden;
+    }
+
+    .card{
+        width:350px;
+        background:white;
+        padding:30px;
+        border-radius:25px;
+        text-align:center;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        position:relative;
+    }
+
+    h1{
+        color:#ff4081;
+        margin-bottom:15px;
+        font-size:28px;
+    }
+
+    p{
+        color:#555;
+        margin-bottom:25px;
+        font-size:18px;
+        line-height:1.5;
+    }
+
+    .heart{
+        font-size:55px;
+        margin-bottom:10px;
+        animation:pulse 1s infinite;
+    }
+
+    @keyframes pulse{
+        0%{transform:scale(1);}
+        50%{transform:scale(1.15);}
+        100%{transform:scale(1);}
+    }
+
+    .buttons{
+        position:relative;
+        height:120px;
+    }
+
+    button{
+        padding:12px 25px;
+        border:none;
+        border-radius:30px;
+        font-size:17px;
+        cursor:pointer;
+        transition:0.3s;
+        position:absolute;
+    }
+
+    #yesBtn{
+        background:#ff4081;
+        color:white;
+        left:50px;
+        top:20px;
+    }
+
+    #yesBtn:hover{
+        transform:scale(1.1);
+    }
+
+    #noBtn{
+        background:#eee;
+        color:#333;
+        right:50px;
+        top:20px;
+    }
+
+    #message{
+        display:none;
+        margin-top:20px;
+        color:#ff4081;
+        font-size:22px;
+        font-weight:bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">💖</div>
+
+    <h1>Hey..The Queen of Rio de janeiro..miss Rafaela  🌸</h1>
+
+    <p>
+        You are really special to me 🥹<br>
+        Will you be my best friend forever?
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+
+    <div id="message">
+        Yayyyyy 🥹💖<br>
+        Now you are officially my best friend ✨
+    </div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+const excuses = [
+    "Are you sure? 🥺",
+    "Think again 😭",
+    "Please don't say no 💔",
+    "I’ll be a good friend 😅",
+    "One chance please 🥹",
+    "You're too sweet to say no 😭",
+    "Okay last chance 😂",
+    "Just press YES 💖"
+];
+
+let i = 0;
+
+function moveButton() {
+
+    const maxX = 220;
+    const maxY = 80;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    if(i < excuses.length){
+        noBtn.innerText = excuses[i];
+        i++;
+    }
+}
+
+noBtn.addEventListener("click", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+yesBtn.addEventListener("click", () => {
+
+    message.style.display = "block";
+
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    document.body.style.background =
+    "linear-gradient(135deg,#ff5f6d,#ffc371)";
+
+});
+
+</script>
+
+</body>
+</html>
